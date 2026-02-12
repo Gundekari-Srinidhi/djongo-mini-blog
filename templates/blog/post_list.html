@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Blog</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f6f8;
+            padding:40px;
+        }
+        .container{
+            max-width:800px;
+            margin:auto;
+        }
+        .card{
+            background:white;
+            padding:20px;
+            margin-bottom:15px;
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,.1);
+        }
+        a{
+            text-decoration:none;
+            color:#0d6efd;
+        }
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .btn{
+            background:#0d6efd;
+            color:white;
+            padding:8px 12px;
+            border-radius:5px;
+        }
+        .delete{
+            color:red;
+            float:right;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <h2>📝 Mini Blog</h2>
+        <a class="btn" href="{% url 'post_create' %}">+ Create Post</a>
+    </div>
+
+    <hr>
+
+    {% for post in posts %}
+        <div class="card">
+            <h3>
+                <a href="{% url 'post_detail' post.pk %}">
+                    {{ post.title }}
+                </a>
+            </h3>
+
+            <a class="delete" href="{% url 'post_delete' post.pk %}">Delete</a>
+        </div>
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

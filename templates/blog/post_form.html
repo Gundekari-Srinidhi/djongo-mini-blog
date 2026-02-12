@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Post</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#eef2f5;
+            padding:40px;
+        }
+        .box{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:8px;
+        }
+        button{
+            background:#198754;
+            color:white;
+            padding:8px 15px;
+            border:none;
+            border-radius:5px;
+        }
+        a{
+            text-decoration:none;
+            display:inline-block;
+            margin-top:15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create New Post</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save</button>
+    </form>
+
+    <a href="{% url 'post_list' %}">← Back</a>
+</div>
+
+</body>
+</html>
